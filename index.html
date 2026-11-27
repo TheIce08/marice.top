@@ -250,15 +250,19 @@
 			</content>
 		</div>
 	</div>
-	<footer>
-		Marice © 2026 |
-		<a href="https://beian.miit.gov.cn/">
-			苏ICP备2026094185号 </a>
-		<a href="https://beian.mps.gov.cn/#/query/webSearch?code=32058102003288" rel="noreferrer" target="_blank" style="display: inline-flex; align-items: center; text-decoration: none;">
-    		<!-- 请将 src 的值替换为你自己图片的实际路径 -->
-    		<img src="./static/img/gongan.png" alt="公安备案" style="width: 16px; height: 16px; margin-right: 4px;" />
-    		<span>苏公网安备32058102003288号</span>
-		</a>
+	<footer style="text-align: center; padding: 20px 10px; font-size: 14px;">
+    <!-- 使用 flex 布局让所有元素在一行居中，并支持自动换行 -->
+    <div style="display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px;">
+        <span>Marice © 2026</span>
+        <span>|</span>
+        <a href="https://beian.miit.gov.cn/" target="_blank" style="text-decoration: none;">苏ICP备2026094185号</a>
+        <span>|</span>
+        <a href="https://beian.mps.gov.cn/#/query/webSearch?code=32058102003288" rel="noreferrer" target="_blank" style="display: inline-flex; align-items: center; text-decoration: none;">
+            <!-- ⚠️重点：仔细检查下面的 src 路径 ⚠️ -->
+            <img src="./static/img/gonganbeian.png" alt="公安备案" style="width: 16px; height: 16px; margin-right: 4px; display: block;" />
+            <span>苏公网安备32058102003288号</span>
+        </a>
+    </div>
 	</footer>
 	<div class="tc">
 		<div onclick="" class="tc-main">
