@@ -129,8 +129,8 @@ html {
      --fill:#000000;
 }
 
+/* ===== 当前生效主题（图片模糊背景＋黑色透明卡片+白色svg）===== */
 html {
-    /*图片模糊背景＋黑色透明卡片+白色svg**/
     --name: 主题5;
     --main_bg_color: url(../img/background.jpg);
     --main_text_color: #eeeeee;
@@ -146,5 +146,13 @@ html {
     --card_filter: 0px;
     --back_filter: 19px;
     --back_filter_color: #00000030;
-    --fill:#ffffff;
+    --fill: #ffffff;
+}
+
+/* 移动端关闭背景模糊，避免性能卡顿 */
+@media (max-width: 800px) {
+    html {
+        --back_filter: 0px;
+        --back_filter_color: rgba(0, 0, 0, 0.45);
+    }
 }

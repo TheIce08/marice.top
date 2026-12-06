@@ -1,233 +1,158 @@
+/* ============================================================
+ * marice.top 个人主页 - 脚本
+ * 数据渲染 + 主题切换 + 图片预览
+ * ============================================================ */
 console.log('%cCopyright © 2025 marice.top',
-    'background-color: #ff00ff; color: white; font-size: 24px; font-weight: bold; padding: 10px;'
+  'background-color: #ff00ff; color: white; font-size: 24px; font-weight: bold; padding: 10px;'
 );
-console.log('%c   /\\_/\\', 'color: #8B4513; font-size: 20px;');
-console.log('%c  ( o.o )', 'color: #8B4513; font-size: 20px;');
-console.log(' %c  > ^ <', 'color: #8B4513; font-size: 20px;');
-console.log('  %c /  ~ \\', 'color: #8B4513; font-size: 20px;');
-console.log('  %c/______\\', 'color: #8B4513; font-size: 20px;');
 
-document.addEventListener('contextmenu', function (event) {
-    event.preventDefault();
-});
-
-function handlePress(event) {
-    this.classList.add('pressed');
+/* ---- 工具 ---- */
+function $(sel, root) {
+  return (root || document).querySelector(sel);
 }
 
-function handleRelease(event) {
-    this.classList.remove('pressed');
+/* ---- 从 config 渲染页面 ---- */
+function renderPage() {
+  const C = window.SITE_CONFIG;
+  if (!C) return;
+
+  // 位置信息
+  $('#cfg-location').textContent = C.location || '';
+  $('#cfg-school').textContent = C.school || '';
+  $('#cfg-name').textContent = C.name || '';
+
+  // 简介
+  const descBox = $('#cfg-descriptions');
+  descBox.innerHTML = (C.descriptions || []).map(d => `<div class="description">${d}</div>`).join('');
+
+  // 标签
+  $('#cfg-tags').innerHTML = (C.tags || [])
+    .map(t => `<div class="left-tag-item">${t}</div>`).join('');
+
+  // 时间线
+  $('#line').innerHTML = (C.timeline || [])
+    .map(item => `<li><div class="focus"></div><div>${item.title}</div><div>${item.date}</div></li>`)
+    .join('');
+
+  // 社交图标 + 主题切换开关
+  $('#cfg-social').innerHTML = (C.social || []).map(s => {
+    const click = s.onClick ? ` onclick="${s.onClick}"` : '';
+    const rel = s.rel || (s.external ? 'nofollow' : '');
+    const target = s.external ? ' target="_blank"' : '';
+    return `<a class="iconItem" href="${s.href}"${click}${target}${rel ? ` rel="${rel}"` : ''}>
+      <svg class="icon" aria-hidden="true"><use xlink:href="${s.icon}"></use></svg>
+      <div class="iconTip">${s.tip}</div>
+    </a>`;
+  }).join('') + `
+    <a class="switch" href="javascript:void(0)" aria-label="切换主题">
+      <div class="onoffswitch">
+        <input type="checkbox" name="onoffswitch" class="onoffswitch-checkbox" id="myonoffswitch" checked>
+        <label class="onoffswitch-label" for="myonoffswitch">
+          <span class="onoffswitch-inner"></span>
+          <span class="onoffswitch-switch"></span>
+        </label>
+      </div>
+    </a>`;
+
+  // Site 板块
+  $('#cfg-sites').innerHTML = (C.sites || []).map(item =>
+    `<a class="projectItem a" target="_blank" href="${item.href}" rel="nofollow">
+      <div class="projectItemLeft"><h1>${item.title}</h1><p>${item.desc}</p></div>
+      <div class="projectItemRight"><img src="${item.img}" alt="${item.alt}" loading="lazy"></div>
+    </a>`
+  ).join('');
+
+  // Project 板块
+  $('#cfg-projects').innerHTML = (C.projects || []).map(item =>
+    `<a class="projectItem b" target="_blank" href="${item.href}" rel="nofollow">
+      <div class="projectItemLeft"><h1>${item.title}</h1><p>${item.desc}</p></div>
+      <div class="projectItemRight"><img src="${item.img}" alt="${item.alt}" loading="lazy"></div>
+    </a>`
+  ).join('');
+
+  // Skills
+  const sk = C.skills || {};
+  $('#cfg-skills').innerHTML =
+    `<img id="skillPc" src="${sk.pc}" alt="技能" loading="lazy">` +
+    `<img id="skillWap" src="${sk.wap}" alt="技能" loading="lazy">`;
+
+  // 页脚
+  const f = C.footer || {};
+  $('#cfg-footer').innerHTML = `
+    <span>${f.copyright || ''}</span>
+    <span>|</span>
+    <a href="${f.icp.href}" target="_blank" style="text-decoration:none;">${f.icp.text}</a>
+    <span>|</span>
+    <a href="${f.police.href}" rel="noreferrer" target="_blank" class="police-link">
+      <img src="${f.police.img}" alt="公安备案" class="police-icon">
+      <span>${f.police.text}</span>
+    </a>`;
+
+  // 绑定项目卡片按压效果
+  bindProjectPress();
 }
 
-function handleCancel(event) {
-    this.classList.remove('pressed');
+/* ---- 项目卡片按压效果 ---- */
+function bindProjectPress() {
+  document.querySelectorAll('.projectItem').forEach(function (btn) {
+    ['mousedown', 'touchstart'].forEach(ev => btn.addEventListener(ev, () => btn.classList.add('pressed')));
+    ['mouseup', 'mouseleave', 'touchend', 'touchcancel'].forEach(ev => btn.addEventListener(ev, () => btn.classList.remove('pressed')));
+  });
 }
 
-var buttons = document.querySelectorAll('.projectItem');
-buttons.forEach(function (button) {
-    button.addEventListener('mousedown', handlePress);
-    button.addEventListener('mouseup', handleRelease);
-    button.addEventListener('mouseleave', handleCancel);
-    button.addEventListener('touchstart', handlePress);
-    button.addEventListener('touchend', handleRelease);
-    button.addEventListener('touchcancel', handleCancel);
-});
-
-function toggleClass(selector, className) {
-    var elements = document.querySelectorAll(selector);
-    elements.forEach(function (element) {
-        element.classList.toggle(className);
-    });
-}
-
+/* ---- 图片预览弹窗 ---- */
 function pop(imageURL) {
-    var tcMainElement = document.querySelector(".tc-img");
-    if (imageURL) {
-        tcMainElement.src = imageURL;
-    }
-    toggleClass(".tc-main", "active");
-    toggleClass(".tc", "active");
+  const tcMain = document.querySelector('.tc-img');
+  if (imageURL) tcMain.src = imageURL;
+  document.querySelector('.tc-main').classList.toggle('active');
+  document.querySelector('.tc').classList.toggle('active');
 }
 
-var tc = document.getElementsByClassName('tc');
-var tc_main = document.getElementsByClassName('tc-main');
-tc[0].addEventListener('click', function (event) {
-    pop();
-});
-tc_main[0].addEventListener('click', function (event) {
-    event.stopPropagation();
-});
-
-
-
+/* ---- Cookie 工具 ---- */
 function setCookie(name, value, days) {
-    var expires = "";
-    if (days) {
-        var date = new Date();
-        date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000);
-        expires = "; expires=" + date.toUTCString();
-    }
-    document.cookie = name + "=" + value + expires + "; path=/";
+  let expires = '';
+  if (days) {
+    const date = new Date();
+    date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000);
+    expires = '; expires=' + date.toUTCString();
+  }
+  document.cookie = name + '=' + value + expires + '; path=/';
 }
-
 function getCookie(name) {
-    var nameEQ = name + "=";
-    var cookies = document.cookie.split(';');
-    for (var i = 0; i < cookies.length; i++) {
-        var cookie = cookies[i];
-        while (cookie.charAt(0) == ' ') {
-            cookie = cookie.substring(1, cookie.length);
-        }
-        if (cookie.indexOf(nameEQ) == 0) {
-            return cookie.substring(nameEQ.length, cookie.length);
-        }
-    }
-    return null;
+  const eq = name + '=';
+  const cookies = document.cookie.split(';');
+  for (let c of cookies) {
+    c = c.trim();
+    if (c.indexOf(eq) === 0) return c.substring(eq.length);
+  }
+  return null;
 }
 
-
-
-/*统计 */
-var _hmt = _hmt || [];
-(function() {
-  var hm = document.createElement("script");
-  hm.src = "https://hm.baidu.com/hm.js?f681127def9da040974c5c14c7d591e6";
-  var s = document.getElementsByTagName("script")[0]; 
-  s.parentNode.insertBefore(hm, s);
-})();
-
-
-
-
-
-
-
-
-
-
-
+/* ---- 初始化 ---- */
 document.addEventListener('DOMContentLoaded', function () {
+  // 渲染数据
+  renderPage();
 
+  // 弹窗关闭
+  document.querySelector('.tc').addEventListener('click', () => pop());
+  document.querySelector('.tc-main').addEventListener('click', e => e.stopPropagation());
 
+  // 主题切换
+  const html = document.documentElement;
+  const tanChiShe = document.getElementById('tanChiShe');
+  const Checkbox = document.getElementById('myonoffswitch');
+  let themeState = getCookie('themeState') || 'Light';
 
+  function changeTheme(theme) {
+    tanChiShe.src = `./static/svg/snake-${theme}.svg`;
+    html.dataset.theme = theme;
+    setCookie('themeState', theme, 365);
+    themeState = theme;
+  }
 
-
-
-    var html = document.querySelector('html');
-    var themeState = getCookie("themeState") || "Light";
-    var tanChiShe = document.getElementById("tanChiShe");
-
-
-
-
-
-
-    function changeTheme(theme) {
-        tanChiShe.src = "./static/svg/snake-" + theme + ".svg";
-        html.dataset.theme = theme;
-        setCookie("themeState", theme, 365);
-        themeState = theme;
-    }
-
-
-
-
-
-
-
-    var Checkbox = document.getElementById('myonoffswitch')
-    Checkbox.addEventListener('change', function () {
-        if (themeState == "Dark") {
-            changeTheme("Light");
-        } else if (themeState == "Light") {
-            changeTheme("Dark");
-        } else {
-            changeTheme("Dark");
-        }
-    });
-
-
-
-    if (themeState == "Dark") {
-        Checkbox.checked = false;
-    }
-
-    changeTheme(themeState);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-   
-
-    var fpsElement = document.createElement('div');
-    fpsElement.id = 'fps';
-    fpsElement.style.zIndex = '10000';
-    fpsElement.style.position = 'fixed';
-    fpsElement.style.left = '0';
-    document.body.insertBefore(fpsElement, document.body.firstChild);
-
-    var showFPS = (function () {
-        var requestAnimationFrame = window.requestAnimationFrame ||
-            window.webkitRequestAnimationFrame ||
-            window.mozRequestAnimationFrame ||
-            window.oRequestAnimationFrame ||
-            window.msRequestAnimationFrame ||
-            function (callback) {
-                window.setTimeout(callback, 1000 / 60);
-            };
-
-        var fps = 0,
-            last = Date.now(),
-            offset, step, appendFps;
-
-        step = function () {
-            offset = Date.now() - last;
-            fps += 1;
-
-            if (offset >= 1000) {
-                last += offset;
-                appendFps(fps);
-                fps = 0;
-            }
-
-            requestAnimationFrame(step);
-        };
-
-        appendFps = function (fpsValue) {
-            fpsElement.textContent = 'FPS: ' + fpsValue;
-        };
-
-        step();
-    })();
-    
-    
-    
-    //pop('./static/img/tz.jpg')
-    
-    
-    
+  Checkbox.addEventListener('change', () => {
+    changeTheme(themeState === 'Dark' ? 'Light' : 'Dark');
+  });
+  if (themeState === 'Dark') Checkbox.checked = false;
+  changeTheme(themeState);
 });
-
-
-
-
-var pageLoading = document.querySelector("#zyyo-loading");
-window.addEventListener('load', function() {
-    setTimeout(function () {
-        pageLoading.style.opacity = '0';
-    }, 100);
-});
-
