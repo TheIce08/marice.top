@@ -98,13 +98,16 @@
       <h2><span class="dot"></span>成长值任务</h2>
       <span class="sec-sub">防作弊：这里没有「点一下就拿经验」的按钮，成长值全部由服务端账本按证据发放</span>
     </div>
-    <p class="rule-note">自动发放：<b>看板「闭卷通过」+40</b>（需真到期，每卡每天一次）｜<b>看板「卡住了」+5</b>（诚实标记，每卡每天一次）｜「仅听讲」<b>0</b>（听懂≠掌握）。<br>
-    由 agent 登记：<b>新错题归档 +60</b>（校验 questions.json 当日新题）｜<b>一镜到底录课 +80</b>（校验视频文件存在）｜<b>周复盘 +100</b>（每周一次）。</p>
+    <p class="rule-note">每日自动发放：<b>所有「每日可做」自定义任务每天自动结算</b>（不用点，进入复核清单待教练核对材料，造假倒扣 2 倍）。<br>
+    自动发放：<b>看板「闭卷通过」+40</b>（需真到期，每卡每天一次）｜<b>看板「卡住了」+5</b>（诚实标记，每卡每天一次）｜「仅听讲」<b>0</b>（听懂≠掌握）。<br>
+    由 agent 登记：<b>新错题归档 +60</b>（校验 questions.json 当日新题）｜<b>一镜到底录课 +80</b>（校验视频文件存在）｜<b>周复盘 +100</b>（每周一次）。<br>
+    复核：下方「复核清单」列出每日自动发放与你的复核申请；点<b>「申请复核」</b>并写明材料，下次对话教练会核查材料，不通过则倒扣成长值。<br>
+    联动：NextTodo 里带 <b>Study</b> 标签的待办可一键联动为成长任务；绑定后，如果 NextTodo 显示今日已完成，每日自动发放会直接通过复核。</p>
 
     <h3 style="font-size:13px;margin:4px 0 8px;color:#cfd6ee">内置 SOP 任务</h3>
     <div class="task-list one-col" id="builtinList"></div>
 
-    <h3 style="font-size:13px;margin:18px 0 8px;color:#cfd6ee">自定义任务 <span class="tip">（你设定目标，做完告诉 agent，确认后才发放成长值）</span></h3>
+    <h3 style="font-size:13px;margin:18px 0 8px;color:#cfd6ee">自定义任务 <span class="tip">（每日可做：每天自动发放；一次性：做完点「申请复核」，教练核对材料后发放）</span></h3>
     <div class="task-list one-col" id="customList"></div>
 
     <details class="add-box" id="addBox">
@@ -140,6 +143,28 @@
         <button class="primary-btn" type="submit">添加任务</button>
       </form>
     </details>
+  </section>
+
+  <!-- NextTodo 联动 -->
+  <section class="glass nt-sec">
+    <div class="sec-head">
+      <h2><span class="dot"></span>NextTodo · Study 待办联动</h2>
+      <span class="sec-sub">读取本机 NextTodo 中带 Study 标签的待办 · 一键联动为成长任务 · 已绑定的每日任务若 NextTodo 显示今日已完成则自动通过复核</span>
+    </div>
+    <div class="nt-bar">
+      <button class="claim-btn" id="btnLinkAll" type="button">一键联动全部 Study 待办</button>
+      <span class="tip" id="ntStatus"></span>
+    </div>
+    <div id="ntList"></div>
+  </section>
+
+  <!-- 复核清单 -->
+  <section class="glass review-sec">
+    <div class="sec-head">
+      <h2><span class="dot"></span>复核清单</h2>
+      <span class="sec-sub">每日自动发放都会进入这里 · 点「申请复核」写明材料，下次对话由 agent 核查 · 造假倒扣</span>
+    </div>
+    <div id="reviewList"></div>
   </section>
 
   <!-- 流水 -->

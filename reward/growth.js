@@ -8,7 +8,7 @@
   'use strict';
   var GK_DATE = new Date(2027, 5, 7);
   var ST = { open: '进行中', done: '已完成' };
-  var ACT_ICON = { review_pass: '✅', review_relapse: '🔶', new_question_archive: '🧩', lesson_record: '🎬', weekly_review: '📊', custom_task_done: '⭐' };
+  var ACT_ICON = { daily_auto: '🌅', review_pass: '✅', review_relapse: '🔶', new_question_archive: '🧩', lesson_record: '🎬', weekly_review: '📊', custom_task_done: '⭐', review_penalty: '⛔' };
   var state = null, online = false, lastXp = null, lastLevel = null, lastTierIdx = null;
 
   /* ---------------- 工具 ---------------- */
@@ -185,7 +185,7 @@
         '<span class="t-ico">' + esc(t.icon) + '</span>' +
         '<div class="t-main"><div class="t-title">' + esc(t.title) + '<span class="mode-badge ' + (t.mode === 'auto' ? 'auto' : 'agent') + '">' + (t.mode === 'auto' ? '自动发放' : 'agent 登记') + '</span></div>' +
         '<div class="t-desc">' + esc(t.desc) + '</div></div>' +
-        '<span class="t-xp">+' + t.xp + '</span>' +
+        '<span class="t-xp">' + (typeof t.xp === 'number' ? '+' + t.xp : esc(String(t.xp))) + '</span>' +
         '<span class="t-state' + (done ? ' done' : '') + '">' + esc(t.state_text) + '</span></div>';
     }).join('');
 
@@ -198,13 +198,21 @@
         var done = t.state === 'done';
         return '<div class="task' + (done ? ' done' : '') + '" data-id="' + esc(t.id) + '">' +
           '<span class="t-ico">' + esc(t.icon || '⭐') + '</span>' +
-          '<div class="t-main"><div class="t-title">' + esc(t.title) + '<span class="mode-badge agent">agent 确认</span></div>' +
-          '<div class="t-desc">' + (t.repeat === 'daily' ? '每日可做' : '一次性') + ' · 你设定目标，完成后告诉 agent 确认</div></div>' +
+          '<div class="t-main"><div class="t-title">' + esc(t.title) + '<span class="mode-badge ' + (t.repeat === 'daily' ? 'auto' : 'agent') + '">' + (t.repeat === 'daily' ? '每日自动发放' : 'agent 确认') + '</span>' +
+          (t.nexttodo ? '<span class="mode-badge nt">NextTodo #' + esc(t.nexttodo.number) + (t.nexttodo_done_today ? ' · 今日已完成 ✓' : ' · 未完成') + '</span>' : '') + '</div>' +
+          '<div class="t-desc">' + (t.repeat === 'daily' ? '每日自动发放 · 无需点击 · 进入复核清单；绑定 NextTodo 的任务在 NextTodo 显示今日已完成时自动通过复核，造假倒扣' : '一次性 · 完成后点「申请复核」，下次对话由教练核对材料') + '</div></div>' +
           '<span class="t-xp">+' + t.xp + '</span>' +
           '<span class="t-state' + (done ? ' done' : '') + '">' + esc(t.state_text) + '</span>' +
+          (done ? '' : '<button class="claim-btn" type="button" data-claim="' + esc(t.id) + '">申请复核</button>') +
           '<button class="del-btn" type="button" data-del="' + esc(t.id) + '">删除</button></div>';
       }).join('');
     }
+
+    // NextTodo 联动面板
+    renderNt(p.nexttodo);
+
+    // 复核清单
+    renderReviews(p.reviews || { pending: [], recent: [] });
 
     // 流水
     var led = p.ledger || [];
@@ -214,8 +222,9 @@
       $('#ledgerList').innerHTML = led.map(function (e) {
         var d = new Date(e.ts);
         var tm = isNaN(d) ? (e.date || '') : (pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()));
+        var neg = e.xp < 0;
         return '<li><span>' + (ACT_ICON[e.action] || '✨') + '</span><span>' + esc(e.title) + (e.note ? '　<span style="color:var(--muted)">「' + esc(e.note) + '」</span>' : '') + '</span>' +
-          '<span class="h-time">' + tm + '</span><span class="h-xp">+' + e.xp + '</span></li>';
+          '<span class="h-time">' + tm + '</span><span class="h-xp' + (neg ? ' neg' : '') + '">' + (neg ? '' : '+') + e.xp + '</span></li>';
       }).join('');
     }
 
@@ -227,6 +236,123 @@
     $('#addBox').classList.toggle('offline-disabled', !online);
     $('#btnSound').textContent = soundOn ? '🔊 音效' : '🔇 静音';
     $('#btnSound').classList.toggle('off', !soundOn);
+  }
+
+  /* ---------------- NextTodo 联动 ---------------- */
+  function renderNt(nt) {
+    var box = $('#ntList'); if (!box) return;
+    var st = $('#ntStatus');
+    if (!nt || !nt.ok) {
+      box.innerHTML = '<div class="history-empty">暂时读不到 NextTodo：' + esc((nt && nt.error) || '未知原因') + '（不影响成长值发放与复核）</div>';
+      if (st) st.textContent = '';
+      return;
+    }
+    var tasks = nt.tasks || [];
+    if (st) st.textContent = '读取于 ' + String(nt.fetched_at || '').replace('T', ' ').slice(0, 19) + ' · 共 ' + tasks.length + ' 条 Study 联动待办';
+    if (!tasks.length) {
+      box.innerHTML = '<div class="history-empty">NextTodo 里还没有带 Study 标签的待办。</div>';
+      return;
+    }
+    box.innerHTML = tasks.map(function (t) {
+      var done = !!t.done_today;
+      var linked = t.linked;
+      var badge = done ? '<span class="nt-badge done">今日已完成 ✓</span>' : '<span class="nt-badge">' + (t.status === 'waiting' ? '等待前置' : '待完成') + '</span>';
+      var right = linked
+        ? '<span class="nt-linked">已联动：' + esc(linked.title) + ' · +' + linked.xp + (linked.repeat === 'daily' ? ' / 每日' : ' / 一次性') + '</span>'
+        : '<button class="claim-btn" type="button" data-nt="' + t.number + '" data-nt-title="' + esc(t.title) + '" data-nt-daily="' + (t.is_daily ? '1' : '0') + '">联动为成长任务</button>';
+      return '<div class="nt-item' + (done ? ' done' : '') + '">' +
+        '<span class="nt-num">#' + esc(t.number) + '</span>' +
+        '<div class="nt-main"><div class="nt-title">' + esc(t.title) + '</div>' +
+        '<div class="nt-desc">' + esc(t.folder || '') + (t.due_date ? ' · 到期 ' + esc(t.due_date) : '') + (t.is_daily ? ' · 每日重复' : '') +
+        (t.tags && t.tags.length ? ' · ' + t.tags.map(esc).join(' / ') : '') + '</div></div>' +
+        badge + right + '</div>';
+    }).join('');
+  }
+  function linkNtTodo(num, title, isDaily) {
+    if (!online) { SFX.error(); toast('只读镜像不能联动，请通过本地服务打开', true); return; }
+    var def = isDaily ? 20 : 30;
+    var v = window.prompt('为 NextTodo #' + num + '「' + title + '」设定成长值（10–100，类型：' + (isDaily ? '每日自动发放' : '一次性') + '）', String(def));
+    if (v === null) return;
+    var xp = parseInt(v, 10);
+    if (isNaN(xp) || xp < 10 || xp > 100) { SFX.error(); toast('成长值需为 10–100 的数字', true); return; }
+    fetch('/api/reward/task/add', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nexttodo_number: num, xp: xp, repeat: isDaily ? 'daily' : 'once', icon: '📘' }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j.ok) throw new Error(j.error || '联动失败');
+        SFX.click(); toast(j.message || '已联动');
+        if (j.reward) applyPayload(j.reward, false);
+      })
+      .catch(function (err) { SFX.error(); toast('联动失败：' + err.message, true); });
+  }
+  function linkAllStudy() {
+    if (!online) { SFX.error(); toast('只读镜像不能联动，请通过本地服务打开', true); return; }
+    var tasks = (state && state.nexttodo && state.nexttodo.ok) ? state.nexttodo.tasks : [];
+    var todo = tasks.filter(function (t) {
+      return !t.linked && (t.tags || []).map(function (x) { return String(x).toLowerCase(); }).indexOf('study') >= 0;
+    });
+    if (!todo.length) { toast('没有需要联动的 Study 待办'); return; }
+    if (!confirm('将为 ' + todo.length + ' 条 Study 待办各创建一个成长任务（每日 20 成长值 / 一次性 30 成长值），继续？')) return;
+    var i = 0, okN = 0, failN = 0;
+    function next() {
+      if (i >= todo.length) { toast('联动完成：成功 ' + okN + ' 条' + (failN ? '，失败 ' + failN + ' 条' : '')); load(true); return; }
+      var t = todo[i++];
+      fetch('/api/reward/task/add', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nexttodo_number: t.number, xp: t.is_daily ? 20 : 30, repeat: t.is_daily ? 'daily' : 'once', icon: '📘' }) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { if (j.ok) okN++; else failN++; next(); })
+        .catch(function () { failN++; next(); });
+    }
+    next();
+  }
+
+  /* ---------------- 复核清单 ---------------- */
+  function renderReviews(rv) {
+    var box = $('#reviewList');
+    if (!box) return;
+    rv = rv || { pending: [], recent: [] };
+    var html = '';
+    var pend = rv.pending || [];
+    if (!pend.length) {
+      html += '<div class="history-empty">复核清单为空。每日自动发放 / 你点「申请复核」后会出现在这里。</div>';
+    } else {
+      html += pend.map(function (it) {
+        var req = it.status === 'requested';
+        var badge = req ? '已申请复核 · 待教练核查' : '待复核';
+        return '<div class="rv-item ' + esc(it.status) + '">' +
+          '<span class="rv-badge ' + esc(it.status) + '">' + badge + '</span>' +
+          '<div class="rv-main"><div class="rv-title">' + esc(it.title) +
+          '<span class="mode-badge ' + (it.type === 'daily_auto' ? 'auto' : 'agent') + '">' + (it.type === 'daily_auto' ? '每日自动发放' : '自定义任务申请') + '</span></div>' +
+          '<div class="rv-desc">' + esc(it.date) + ' · +' + it.xp + ' 成长值' +
+          (it.request_note ? ' · 材料说明：' + esc(it.request_note) : '') + '</div></div>' +
+          (req ? '<span class="rv-wait">等待下次对话核查</span>' : '<button class="claim-btn" type="button" data-rv="' + esc(it.id) + '">申请复核</button>') +
+          '</div>';
+      }).join('');
+    }
+    var rec = rv.recent || [];
+    if (rec.length) {
+      html += '<div class="rv-recent-title">最近复核结果</div>' + rec.map(function (it) {
+        var ok = it.status === 'approved';
+        return '<div class="rv-item ' + esc(it.status) + '">' +
+          '<span class="rv-badge ' + esc(it.status) + '">' + (ok ? '复核通过' : ('不通过 · 已倒扣' + (it.penalty_xp ? ' ' + it.penalty_xp : ''))) + '</span>' +
+          '<div class="rv-main"><div class="rv-title">' + esc(it.title) + '</div>' +
+          '<div class="rv-desc">' + esc(it.date) + ' · ' + (it.verdict_note ? esc(it.verdict_note) : '') + '</div></div></div>';
+      }).join('');
+    }
+    box.innerHTML = html;
+  }
+
+  function submitReview(body) {
+    if (!online) { SFX.error(); toast('只读镜像不能申请复核，请通过本地服务打开', true); return; }
+    var note = window.prompt('申请复核：写一句材料说明（例如「NextTodo 已打卡」「笔记照片已备」「下次对话我讲一遍」）', '');
+    if (note === null) return;
+    body.note = note;
+    fetch('/api/reward/review/request', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j.ok) throw new Error(j.error || '申请失败');
+        SFX.click(); toast(j.message || '已申请复核');
+        if (j.reward) applyPayload(j.reward, false);
+      })
+      .catch(function (err) { SFX.error(); toast('申请失败：' + err.message, true); });
   }
 
   /* ---------------- 升级弹层 ---------------- */
@@ -298,6 +424,15 @@
     });
 
     document.addEventListener('click', function (e) {
+      var nt = e.target.closest ? e.target.closest('[data-nt]') : null;
+      if (nt) {
+        linkNtTodo(parseInt(nt.getAttribute('data-nt'), 10), nt.getAttribute('data-nt-title') || '', nt.getAttribute('data-nt-daily') === '1');
+        return;
+      }
+      var rv = e.target.closest ? e.target.closest('[data-rv]') : null;
+      if (rv) { submitReview({ id: rv.getAttribute('data-rv') }); return; }
+      var cl = e.target.closest ? e.target.closest('[data-claim]') : null;
+      if (cl) { submitReview({ task_id: cl.getAttribute('data-claim') }); return; }
       var del = e.target.closest ? e.target.closest('[data-del]') : null;
       if (!del) return;
       if (!online) { toast('只读镜像不能删除任务', true); return; }
@@ -311,6 +446,9 @@
         })
         .catch(function (err) { SFX.error(); toast('删除失败：' + err.message, true); });
     });
+
+    var btnAll = $('#btnLinkAll');
+    if (btnAll) btnAll.addEventListener('click', linkAllStudy);
 
     var form = $('#addForm');
     form.addEventListener('submit', function (e) {

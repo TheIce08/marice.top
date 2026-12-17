@@ -270,3 +270,34 @@ button,input,select{font:inherit;color:inherit}
 .rule-note{font-size:12px;color:var(--muted);margin:0 0 12px;line-height:1.6}
 .rule-note b{color:#ffd166}
 .offline-disabled{opacity:.5;pointer-events:none}
+
+/* ---------- 复核清单 / 申请复核 / 倒扣 ---------- */
+.review-sec{margin-top:22px}
+.rv-item{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);margin-bottom:8px}
+.rv-main{flex:1;min-width:160px}
+.rv-title{font-size:13.5px;font-weight:600;line-height:1.5}
+.rv-desc{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.5}
+.rv-badge{font-size:11px;padding:3px 10px;border-radius:999px;white-space:nowrap;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted)}
+.rv-badge.pending{color:#ffd166;border-color:rgba(255,209,102,.4);background:rgba(255,209,102,.08)}
+.rv-badge.requested{color:#8fd3ff;border-color:rgba(143,211,255,.4);background:rgba(143,211,255,.08)}
+.rv-badge.approved{color:#7cf5bc;border-color:rgba(124,245,188,.35);background:rgba(124,245,188,.08)}
+.rv-badge.rejected{color:#ff8f8f;border-color:rgba(255,143,143,.4);background:rgba(255,143,143,.1)}
+.rv-wait{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.rv-recent-title{font-size:12px;color:var(--muted);margin:14px 0 8px}
+.claim-btn{border:1px solid rgba(255,209,102,.55);background:rgba(255,209,102,.1);color:#ffe3a6;font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.claim-btn:hover{background:rgba(255,209,102,.22);border-color:#ffd166}
+.history-list li .h-xp.neg{color:#ff8f8f}
+
+/* ---------- NextTodo 联动 ---------- */
+.nt-sec{margin-top:22px}
+.nt-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 10px}
+.nt-item{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);margin-bottom:7px}
+.nt-item.done{border-color:rgba(124,245,188,.32);background:rgba(124,245,188,.05)}
+.nt-num{font-size:12px;font-weight:700;color:#8fd3ff;min-width:34px}
+.nt-main{flex:1;min-width:180px}
+.nt-title{font-size:13px;font-weight:600;line-height:1.45}
+.nt-desc{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.45}
+.nt-badge{font-size:11px;padding:3px 10px;border-radius:999px;white-space:nowrap;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted)}
+.nt-badge.done{color:#7cf5bc;border-color:rgba(124,245,188,.35);background:rgba(124,245,188,.08)}
+.nt-linked{font-size:11.5px;color:#c3b1ff;white-space:nowrap}
+.mode-badge.nt{color:#8fd3ff;border-color:rgba(143,211,255,.4);background:rgba(143,211,255,.08)}

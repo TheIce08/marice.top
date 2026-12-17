@@ -1,18 +1,18 @@
 {
   "ok": true,
-  "generated_at": "2026-12-17T20:36:59+08:00",
+  "generated_at": "2026-12-17T21:28:53+08:00",
   "today": "2026-12-17",
-  "xp": 0,
-  "xp_today": 0,
-  "streak": 0,
-  "done_count": 0,
+  "xp": 40,
+  "xp_today": 40,
+  "streak": 1,
+  "done_count": 1,
   "level": {
     "level": 1,
     "base": 0,
     "next": 80,
     "need": 80,
-    "have": 0,
-    "pct": 0.0
+    "have": 40,
+    "pct": 50.0
   },
   "tier": {
     "name": "青铜 · 起步",
@@ -126,6 +126,16 @@
   ],
   "builtin_tasks": [
     {
+      "id": "daily_auto",
+      "icon": "🌅",
+      "title": "每日自动发放（每日可做任务）",
+      "desc": "每天首次运行自动结算所有「每日可做」自定义任务，无需点击；同时进入复核清单，对话时教练核对材料，造假倒扣",
+      "xp": "自动",
+      "mode": "auto",
+      "state": "done",
+      "state_text": "今日已自动发放 1 项"
+    },
+    {
       "id": "review_pass",
       "icon": "✅",
       "title": "到期知识卡：闭卷快问快答通过",
@@ -176,6 +186,309 @@
       "state_text": "做完后由 agent 登记"
     }
   ],
-  "custom_tasks": [],
-  "ledger": []
+  "custom_tasks": [
+    {
+      "id": "u20261217204731481",
+      "title": "背英语优秀表达并且在TODO打卡",
+      "xp": 40,
+      "repeat": "daily",
+      "icon": "🧠",
+      "state": "done",
+      "state_text": "今日已确认 ✓",
+      "nexttodo": {
+        "number": 14,
+        "id": "01a25b61-914b-73a0-8d2f-37e38e108ab2",
+        "title": "【+1%】英语积累背诵"
+      },
+      "nexttodo_done_today": true
+    },
+    {
+      "id": "u20261217212827729",
+      "title": "生物遗传内容复习和遗传题处理",
+      "xp": 30,
+      "repeat": "once",
+      "icon": "📘",
+      "state": "pending",
+      "state_text": "完成后点「申请复核」",
+      "nexttodo": {
+        "number": 15,
+        "id": "01a25baf-e671-7482-af04-8043b79fb6b3",
+        "title": "生物遗传内容复习和遗传题处理"
+      },
+      "nexttodo_done_today": false
+    },
+    {
+      "id": "u202612172128450",
+      "title": "把分式不等式解法复习复习，高次，指数对数等不等式！【滴水不漏一轮】",
+      "xp": 100,
+      "repeat": "once",
+      "icon": "📘",
+      "state": "pending",
+      "state_text": "完成后点「申请复核」",
+      "nexttodo": {
+        "number": 25,
+        "id": "01a26d38-7427-7676-b60c-db07ff3439e2",
+        "title": "把分式不等式解法复习复习，高次，指数对数等不等式！【滴水不漏一轮】"
+      },
+      "nexttodo_done_today": false
+    },
+    {
+      "id": "u20261217212853949",
+      "title": "做课程资料里的圆锥曲线联立题",
+      "xp": 30,
+      "repeat": "once",
+      "icon": "📘",
+      "state": "pending",
+      "state_text": "完成后点「申请复核」",
+      "nexttodo": {
+        "number": 24,
+        "id": "01a26d14-90c7-70b7-8db8-9f21e0f74d3f",
+        "title": "做课程资料里的圆锥曲线联立题"
+      },
+      "nexttodo_done_today": false
+    }
+  ],
+  "ledger": [
+    {
+      "ts": "2026-12-17T20:51:20+08:00",
+      "date": "2026-12-17",
+      "action": "daily_auto",
+      "title": "每日自动发放：背英语优秀表达并且在TODO打卡",
+      "xp": 40,
+      "note": "每日自动发放，已进复核清单，待教练核对材料"
+    }
+  ],
+  "reviews": {
+    "pending": [],
+    "recent": [
+      {
+        "id": "rv20261217205120488",
+        "date": "2026-12-17",
+        "type": "daily_auto",
+        "target": "u20261217204731481",
+        "title": "背英语优秀表达并且在TODO打卡",
+        "xp": 40,
+        "status": "approved",
+        "requested_at": "2026-12-17T20:51:42+08:00",
+        "request_note": "学生申报：今天已完成背英语优秀表达并在 NextTodo 打卡（待提供材料核查）",
+        "verdict_note": "NextTodo 截图核验：#14 英语积累背诵 今天已完成（完成记录共 3 次）",
+        "resolved_at": "2026-12-17T21:22:52+08:00",
+        "penalty_xp": 0
+      }
+    ]
+  },
+  "nexttodo": {
+    "ok": true,
+    "fetched_at": "2026-12-17T21:28:51+08:00",
+    "today": "2026-12-17",
+    "error": "",
+    "tasks": [
+      {
+        "number": 14,
+        "title": "【+1%】英语积累背诵",
+        "folder": "/居家学习/Long-term",
+        "status": "ready",
+        "tags": [],
+        "due_date": "2026-12-13",
+        "is_daily": true,
+        "done_today": true,
+        "completions": {
+          "count": 1,
+          "last": "2026-12-10"
+        },
+        "linked": {
+          "task_id": "u20261217204731481",
+          "title": "背英语优秀表达并且在TODO打卡",
+          "xp": 40,
+          "repeat": "daily"
+        }
+      },
+      {
+        "number": 15,
+        "title": "生物遗传内容复习和遗传题处理",
+        "folder": "/居家学习/Daily",
+        "status": "ready",
+        "tags": [
+          "Practice",
+          "Study"
+        ],
+        "due_date": "2026-12-10",
+        "is_daily": false,
+        "done_today": false,
+        "completions": {},
+        "linked": {
+          "task_id": "u20261217212827729",
+          "title": "生物遗传内容复习和遗传题处理",
+          "xp": 30,
+          "repeat": "once"
+        }
+      },
+      {
+        "number": 24,
+        "title": "做课程资料里的圆锥曲线联立题",
+        "folder": "/居家学习",
+        "status": "ready",
+        "tags": [
+          "Course",
+          "Practice",
+          "Study",
+          "SOP"
+        ],
+        "due_date": "2026-12-20",
+        "is_daily": false,
+        "done_today": false,
+        "completions": {},
+        "linked": {
+          "task_id": "u20261217212853949",
+          "title": "做课程资料里的圆锥曲线联立题",
+          "xp": 30,
+          "repeat": "once"
+        }
+      },
+      {
+        "number": 25,
+        "title": "把分式不等式解法复习复习，高次，指数对数等不等式！【滴水不漏一轮】",
+        "folder": "/居家学习/Daily",
+        "status": "ready",
+        "tags": [
+          "Course",
+          "Practice",
+          "SOP",
+          "Study"
+        ],
+        "due_date": "2026-12-18",
+        "is_daily": false,
+        "done_today": false,
+        "completions": {},
+        "linked": {
+          "task_id": "u202612172128450",
+          "title": "把分式不等式解法复习复习，高次，指数对数等不等式！【滴水不漏一轮】",
+          "xp": 100,
+          "repeat": "once"
+        }
+      },
+      {
+        "number": 7,
+        "title": "完成SAP（Stable Anchor Plan）SOP流程",
+        "folder": "/居家学习/Long-term",
+        "status": "ready",
+        "tags": [
+          "SOP",
+          "Study"
+        ],
+        "due_date": "2026-12-13",
+        "is_daily": true,
+        "done_today": false,
+        "completions": {
+          "count": 4,
+          "last": "2026-12-12"
+        },
+        "linked": null
+      },
+      {
+        "number": 8,
+        "title": "【完整】李林生物",
+        "folder": "/居家学习/Long-term",
+        "status": "ready",
+        "tags": [
+          "Study",
+          "Course"
+        ],
+        "due_date": "2026-12-14",
+        "is_daily": false,
+        "done_today": false,
+        "completions": {
+          "count": 1,
+          "last": "2026-12-10"
+        },
+        "linked": null
+      },
+      {
+        "number": 9,
+        "title": "【LIVE】物理 王维佳",
+        "folder": "/居家学习/Long-term",
+        "status": "waiting",
+        "tags": [
+          "Course",
+          "Study"
+        ],
+        "due_date": "2026-12-19",
+        "is_daily": false,
+        "done_today": false,
+        "completions": {
+          "count": 1,
+          "last": "2026-12-12"
+        },
+        "linked": null
+      },
+      {
+        "number": 10,
+        "title": "【作业】物理 王维佳",
+        "folder": "/居家学习/Long-term",
+        "status": "waiting",
+        "tags": [
+          "Course",
+          "Study",
+          "Practice"
+        ],
+        "due_date": "2026-12-19",
+        "is_daily": false,
+        "done_today": false,
+        "completions": {
+          "count": 1,
+          "last": "2026-12-12"
+        },
+        "linked": null
+      },
+      {
+        "number": 11,
+        "title": "【LIVE】数学 Cha哥",
+        "folder": "/居家学习/Long-term",
+        "status": "waiting",
+        "tags": [
+          "Course",
+          "Study"
+        ],
+        "due_date": "2026-12-20",
+        "is_daily": false,
+        "done_today": false,
+        "completions": {
+          "count": 1,
+          "last": "2026-12-13"
+        },
+        "linked": null
+      },
+      {
+        "number": 12,
+        "title": "【作业】数学 Cha哥",
+        "folder": "/居家学习/Long-term",
+        "status": "ready",
+        "tags": [
+          "Course",
+          "Study",
+          "Practice"
+        ],
+        "due_date": "2026-12-13",
+        "is_daily": false,
+        "done_today": false,
+        "completions": {},
+        "linked": null
+      },
+      {
+        "number": 26,
+        "title": "4.0 每日SOP：看板 → 到期复习 → 今日错题归档",
+        "folder": "/居家学习/Daily",
+        "status": "ready",
+        "tags": [
+          "SOP",
+          "Study"
+        ],
+        "due_date": "2026-12-17",
+        "is_daily": false,
+        "done_today": false,
+        "completions": {},
+        "linked": null
+      }
+    ]
+  }
 }
