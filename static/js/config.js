@@ -76,6 +76,13 @@ window.SITE_CONFIG = {
    */
   sites: [
     {
+      title: "成长段位",
+      desc: "成长值 · 段位 · 升级",
+      href: "./reward/",
+      img: "./reward/icon.svg",
+      alt: "RW",
+    },
+    {
       title: "博客",
       desc: "科技与生活",
       href: "https://blog.marice.top/",

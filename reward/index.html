@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>成长段位 · 4.0 联动版</title>
+<meta name="theme-color" content="#070a14">
+<link rel="icon" href="./reward-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./growth.css">
+</head>
+<body>
+<canvas id="fxCanvas" aria-hidden="true"></canvas>
+<div class="bg-aurora" aria-hidden="true">
+  <span class="orb o1"></span>
+  <span class="orb o2"></span>
+  <span class="orb o3"></span>
+  <div class="stars" id="stars"></div>
+</div>
+
+<nav class="topnav">
+  <a href="../02_knowledge_cards/knowledge_cards_dynamic.html">知识卡 · 动态版</a>
+  <a href="../02_knowledge_cards/knowledge_cards_a4_print.html">知识卡 · A4 打印版</a>
+  <a href="mistakes_index.html">错题索引</a>
+  <a href="review_dashboard.html">复习看板</a>
+  <a class="here" href="#">成长段位</a>
+</nav>
+
+<header class="topbar">
+  <a class="brand" href="#">
+    <span class="brand-mark" id="brandMark"></span>
+    <span class="brand-text">成长段位<small>4.0 REWARD · 服务端账本防作弊</small></span>
+  </a>
+  <div class="actions">
+    <span class="pill" id="connPill" style="display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.14);font-size:12px;color:#b9c2dd">连接中…</span>
+    <button class="chip-btn" id="btnRefresh" type="button">↻ 刷新</button>
+    <button class="chip-btn" id="btnSound" type="button">🔊 音效</button>
+  </div>
+</header>
+
+<div class="banner" id="banner"><div class="banner-inner">
+  当前未连接本地服务，显示的是<strong>只读同步镜像</strong>（云端展示用）。要在 4.0 里攒成长值：双击桌面「4.0 每日SOP（联动版）」，或运行 <code>python 00_index/dashboard_server.py --open</code>。
+</div></div>
+
+<main class="wrap">
+  <!-- 状态卡 -->
+  <section class="hero glass" id="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-left">
+      <div class="emblem-wrap" id="heroEmblem"></div>
+      <div class="tier-line">
+        <span class="tier-name" id="tierName">青铜 · 起步</span>
+        <span class="lv-pill" id="lvPill">Lv.1</span>
+      </div>
+      <div class="tier-sub" id="tierSub">一切从第一道错题开始</div>
+    </div>
+    <div class="hero-right">
+      <div class="stat-row">
+        <div class="stat-main">
+          <span class="stat-label">累计成长值</span>
+          <strong class="stat-num" id="xpTotal">0</strong>
+        </div>
+        <div class="mini-chips">
+          <span class="mchip" title="今天获得的成长值">今日 <b id="xpToday">+0</b></span>
+          <span class="mchip fire" title="连续获得成长值的天数">🔥 连续 <b id="streakN">0</b> 天</span>
+          <span class="mchip" title="累计有效事件数">✅ <b id="doneN">0</b> 次</span>
+        </div>
+      </div>
+
+      <div class="bar-row">
+        <span class="bar-lv">Lv.<b id="curLv">1</b></span>
+        <div class="xpbar" role="progressbar" aria-label="等级进度">
+          <div class="xpfill" id="xpFill"><i class="shine"></i></div>
+        </div>
+        <span class="bar-lv next">Lv.<b id="nextLv">2</b></span>
+      </div>
+      <div class="bar-sub">
+        <span id="xpProgressTxt">0 / 80</span>
+        <span>距下一级还差 <b id="xpNeedTxt">80</b> 成长值</span>
+      </div>
+      <div class="quick-row">
+        <span class="tip" id="heroTip">成长值只认系统可核验的 4.0 动作：看板复习通过 / 诚实标卡点 / 归档 / 录课 / 周复盘</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 段位阶梯 -->
+  <section class="glass ladder-sec">
+    <div class="sec-head">
+      <h2><span class="dot"></span>段位阶梯</h2>
+      <span class="sec-sub">无上限 · 每升一级需要 80+40×(Lv-1) 成长值</span>
+    </div>
+    <div class="ladder" id="ladder"></div>
+  </section>
+
+  <!-- 任务区 -->
+  <section class="glass tasks-sec">
+    <div class="sec-head">
+      <h2><span class="dot"></span>成长值任务</h2>
+      <span class="sec-sub">防作弊：这里没有「点一下就拿经验」的按钮，成长值全部由服务端账本按证据发放</span>
+    </div>
+    <p class="rule-note">自动发放：<b>看板「闭卷通过」+40</b>（需真到期，每卡每天一次）｜<b>看板「卡住了」+5</b>（诚实标记，每卡每天一次）｜「仅听讲」<b>0</b>（听懂≠掌握）。<br>
+    由 agent 登记：<b>新错题归档 +60</b>（校验 questions.json 当日新题）｜<b>一镜到底录课 +80</b>（校验视频文件存在）｜<b>周复盘 +100</b>（每周一次）。</p>
+
+    <h3 style="font-size:13px;margin:4px 0 8px;color:#cfd6ee">内置 SOP 任务</h3>
+    <div class="task-list one-col" id="builtinList"></div>
+
+    <h3 style="font-size:13px;margin:18px 0 8px;color:#cfd6ee">自定义任务 <span class="tip">（你设定目标，做完告诉 agent，确认后才发放成长值）</span></h3>
+    <div class="task-list one-col" id="customList"></div>
+
+    <details class="add-box" id="addBox">
+      <summary>＋ 设定一个自定义成长任务</summary>
+      <form id="addForm" class="add-form" autocomplete="off">
+        <div class="field grow">
+          <label for="tTitle">任务名</label>
+          <input id="tTitle" type="text" maxlength="40" placeholder="例如：生物遗传题 3 道全对并讲清依据" required>
+        </div>
+        <div class="field">
+          <label for="tXp">成长值（10–100）</label>
+          <input id="tXp" type="number" min="10" max="100" step="5" value="40" required>
+        </div>
+        <div class="field">
+          <label for="tRepeat">类型</label>
+          <select id="tRepeat">
+            <option value="once">一次性</option>
+            <option value="daily">每日可做</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="tIcon">图标</label>
+          <select id="tIcon">
+            <option value="📘">📘 学习</option>
+            <option value="📝">📝 错题</option>
+            <option value="🎯">🎯 目标</option>
+            <option value="🎬">🎬 录课</option>
+            <option value="🔥">🔥 挑战</option>
+            <option value="🧠">🧠 素养</option>
+            <option value="⭐">⭐ 其他</option>
+          </select>
+        </div>
+        <button class="primary-btn" type="submit">添加任务</button>
+      </form>
+    </details>
+  </section>
+
+  <!-- 流水 -->
+  <section class="glass history-sec">
+    <div class="sec-head">
+      <h2><span class="dot"></span>成长值流水</h2>
+      <span class="sec-sub">账本：<code>03_review/growth_ledger.jsonl</code>（只追加；agent 与你看的是同一份）</span>
+    </div>
+    <ul class="history-list" id="ledgerList"></ul>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>4.0 成长段位 · 联动版</span>
+  <span class="sep">|</span>
+  <span>数据源 <code>03_review/growth_ledger.jsonl</code></span>
+  <span class="sep">|</span>
+  <span>云端镜像 <code>marice.top/reward/state.json</code>（只读）</span>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<!-- 升级弹层 -->
+<div class="levelup-mask" id="levelupMask" hidden>
+  <div class="levelup-card" role="dialog" aria-modal="true" aria-labelledby="luTitle">
+    <div class="lu-rays" aria-hidden="true"></div>
+    <div class="lu-emblem" id="luEmblem"></div>
+    <div class="lu-kicker" id="luKicker">LEVEL UP</div>
+    <h3 class="lu-title" id="luTitle">Lv.2 白银·蓄力</h3>
+    <p class="lu-sub" id="luSub">你已经升级了！继续向前。</p>
+    <button class="primary-btn lu-btn" id="luBtn" type="button">继续前进</button>
+  </div>
+</div>
+
+<script src="./growth.js"></script>
+</body>
+</html>

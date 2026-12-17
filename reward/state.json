@@ -1,0 +1,181 @@
+{
+  "ok": true,
+  "generated_at": "2026-12-17T20:36:59+08:00",
+  "today": "2026-12-17",
+  "xp": 0,
+  "xp_today": 0,
+  "streak": 0,
+  "done_count": 0,
+  "level": {
+    "level": 1,
+    "base": 0,
+    "next": 80,
+    "need": 80,
+    "have": 0,
+    "pct": 0.0
+  },
+  "tier": {
+    "name": "青铜 · 起步",
+    "sub": "一切从第一道错题开始",
+    "c1": "#c98a5a",
+    "c2": "#f3c99b",
+    "icon": "sprout",
+    "next_min": 4,
+    "index": 0
+  },
+  "tiers": [
+    {
+      "min": 1,
+      "max": 3,
+      "name": "青铜 · 起步",
+      "sub": "一切从第一道错题开始",
+      "c1": "#c98a5a",
+      "c2": "#f3c99b",
+      "icon": "sprout",
+      "current": true,
+      "passed": true
+    },
+    {
+      "min": 4,
+      "max": 7,
+      "name": "白银 · 蓄力",
+      "sub": "习惯开始成形，别停",
+      "c1": "#9db4cc",
+      "c2": "#eef5ff",
+      "icon": "book",
+      "current": false,
+      "passed": false
+    },
+    {
+      "min": 8,
+      "max": 12,
+      "name": "黄金 · 破题",
+      "sub": "题眼一抓就准",
+      "c1": "#d9a52e",
+      "c2": "#ffe9a8",
+      "icon": "quill",
+      "current": false,
+      "passed": false
+    },
+    {
+      "min": 13,
+      "max": 18,
+      "name": "铂金 · 贯通",
+      "sub": "条件翻译成链，步步有据",
+      "c1": "#2fb8a6",
+      "c2": "#b8fff2",
+      "icon": "compass",
+      "current": false,
+      "passed": false
+    },
+    {
+      "min": 19,
+      "max": 25,
+      "name": "钻石 · 融会",
+      "sub": "双通道核验成肌肉记忆",
+      "c1": "#4a8cff",
+      "c2": "#c3dcff",
+      "icon": "diamond",
+      "current": false,
+      "passed": false
+    },
+    {
+      "min": 26,
+      "max": 33,
+      "name": "星耀 · 学霸",
+      "sub": "能把题讲得比老师还清楚",
+      "c1": "#8a5cff",
+      "c2": "#e6d2ff",
+      "icon": "star",
+      "current": false,
+      "passed": false
+    },
+    {
+      "min": 34,
+      "max": 44,
+      "name": "王者 · 宗师",
+      "sub": "滴水不漏，举一反三",
+      "c1": "#ff5c8a",
+      "c2": "#ffd4e0",
+      "icon": "crown",
+      "current": false,
+      "passed": false
+    },
+    {
+      "min": 45,
+      "max": 59,
+      "name": "传奇 · 学神",
+      "sub": "你不追题，题来追你",
+      "c1": "#f5a623",
+      "c2": "#fff3b8",
+      "icon": "flame",
+      "current": false,
+      "passed": false
+    },
+    {
+      "min": 60,
+      "max": null,
+      "name": "神话 · 无界",
+      "sub": "上限由你自己写",
+      "c1": "#7cf5ff",
+      "c2": "#e6c9ff",
+      "icon": "orbit",
+      "current": false,
+      "passed": false
+    }
+  ],
+  "builtin_tasks": [
+    {
+      "id": "review_pass",
+      "icon": "✅",
+      "title": "到期知识卡：闭卷快问快答通过",
+      "desc": "在看板点「闭卷通过」自动发放；必须真的到期，每卡每天只发一次",
+      "xp": 40,
+      "mode": "auto",
+      "state": "open",
+      "state_text": "等待看板操作"
+    },
+    {
+      "id": "review_relapse",
+      "icon": "🔶",
+      "title": "诚实标记「卡住了 / 复发」",
+      "desc": "在看板如实点「卡住了」自动发放；每卡每天一次，鼓励暴露真卡点",
+      "xp": 5,
+      "mode": "auto",
+      "state": "open",
+      "state_text": "如实记录即得"
+    },
+    {
+      "id": "new_question_archive",
+      "icon": "🧩",
+      "title": "今日新错题完成完整归档",
+      "desc": "agent 归档后登记；服务端校验 questions.json 里确实有这道今天创建的题",
+      "xp": 60,
+      "mode": "agent",
+      "state": "open",
+      "state_text": "归档后由 agent 登记"
+    },
+    {
+      "id": "lesson_record",
+      "icon": "🎬",
+      "title": "一镜到底录讲一道题",
+      "desc": "agent 登记；服务端校验视频文件确实存在，同一文件只发一次",
+      "xp": 80,
+      "mode": "agent",
+      "state": "open",
+      "state_text": "录课后由 agent 登记"
+    },
+    {
+      "id": "weekly_review",
+      "icon": "📊",
+      "title": "周复盘：重复错因 Top 3 + 下周三个最小动作",
+      "desc": "agent 每周登记一次（同一周只发一次）",
+      "xp": 100,
+      "mode": "agent",
+      "state": "open",
+      "state_text": "做完后由 agent 登记"
+    }
+  ],
+  "custom_tasks": [],
+  "ledger": []
+}
