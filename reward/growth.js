@@ -8,7 +8,7 @@
   'use strict';
   var GK_DATE = new Date(2027, 5, 7);
   var ST = { open: '进行中', done: '已完成' };
-  var ACT_ICON = { daily_auto: '🌅', review_pass: '✅', review_relapse: '🔶', new_question_archive: '🧩', lesson_record: '🎬', weekly_review: '📊', custom_task_done: '⭐', review_penalty: '⛔' };
+  var ACT_ICON = { daily_auto: '🌅', nexttodo_growth: '🏷️', review_pass: '✅', review_relapse: '🔶', new_question_archive: '🧩', lesson_record: '🎬', weekly_review: '📊', custom_task_done: '⭐', review_penalty: '⛔' };
   var state = null, online = false, lastXp = null, lastLevel = null, lastTierIdx = null;
 
   /* ---------------- 工具 ---------------- */
@@ -260,6 +260,10 @@
       var right = linked
         ? '<span class="nt-linked">已联动：' + esc(linked.title) + ' · +' + linked.xp + (linked.repeat === 'daily' ? ' / 每日' : ' / 一次性') + '</span>'
         : '<button class="claim-btn" type="button" data-nt="' + t.number + '" data-nt-title="' + esc(t.title) + '" data-nt-daily="' + (t.is_daily ? '1' : '0') + '">联动为成长任务</button>';
+      var growthTag = (t.tags || []).map(function (x) { return String(x).toLowerCase(); }).indexOf('growth') >= 0;
+      if (growthTag && !done) {
+        right += '<button class="claim-btn" type="button" data-ntclaim="' + t.number + '" data-nt-title="' + esc(t.title) + '">已完成？点此申报 +60</button>';
+      }
       return '<div class="nt-item' + (done ? ' done' : '') + '">' +
         '<span class="nt-num">#' + esc(t.number) + '</span>' +
         '<div class="nt-main"><div class="nt-title">' + esc(t.title) + '</div>' +
@@ -424,6 +428,23 @@
     });
 
     document.addEventListener('click', function (e) {
+      var ntc = e.target.closest ? e.target.closest('[data-ntclaim]') : null;
+      if (ntc) {
+        if (!online) { SFX.error(); toast('只读镜像不能申报，请通过本地服务打开', true); return; }
+        var num = parseInt(ntc.getAttribute('data-ntclaim'), 10);
+        var ttl = ntc.getAttribute('data-nt-title') || '';
+        var ntNote = window.prompt('申报 NextTodo #' + num + '「' + ttl + '」今日已完成（growth 标签 +60）：写一句材料说明（例如「已经在 NextTodo 点了完成，待发截图」）', '');
+        if (ntNote === null) return;
+        fetch('/api/reward/ntclaim', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ number: num, note: ntNote }) })
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            if (!j.ok) throw new Error(j.error || '申报失败');
+            SFX.click(); toast(j.message || '已申报');
+            if (j.reward) applyPayload(j.reward, false);
+          })
+          .catch(function (err) { SFX.error(); toast('申报失败：' + err.message, true); });
+        return;
+      }
       var nt = e.target.closest ? e.target.closest('[data-nt]') : null;
       if (nt) {
         linkNtTodo(parseInt(nt.getAttribute('data-nt'), 10), nt.getAttribute('data-nt-title') || '', nt.getAttribute('data-nt-daily') === '1');

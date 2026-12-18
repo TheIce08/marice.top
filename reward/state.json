@@ -1,27 +1,27 @@
 {
   "ok": true,
-  "generated_at": "2026-12-17T21:28:53+08:00",
-  "today": "2026-12-17",
-  "xp": 40,
-  "xp_today": 40,
-  "streak": 1,
-  "done_count": 1,
+  "generated_at": "2026-12-19T00:00:12+08:00",
+  "today": "2026-12-19",
+  "xp": 540,
+  "xp_today": 60,
+  "streak": 3,
+  "done_count": 14,
   "level": {
-    "level": 1,
-    "base": 0,
-    "next": 80,
-    "need": 80,
-    "have": 40,
-    "pct": 50.0
+    "level": 4,
+    "base": 360,
+    "next": 560,
+    "need": 200,
+    "have": 180,
+    "pct": 90.0
   },
   "tier": {
-    "name": "青铜 · 起步",
-    "sub": "一切从第一道错题开始",
-    "c1": "#c98a5a",
-    "c2": "#f3c99b",
-    "icon": "sprout",
-    "next_min": 4,
-    "index": 0
+    "name": "白银 · 蓄力",
+    "sub": "习惯开始成形，别停",
+    "c1": "#9db4cc",
+    "c2": "#eef5ff",
+    "icon": "book",
+    "next_min": 8,
+    "index": 1
   },
   "tiers": [
     {
@@ -32,7 +32,7 @@
       "c1": "#c98a5a",
       "c2": "#f3c99b",
       "icon": "sprout",
-      "current": true,
+      "current": false,
       "passed": true
     },
     {
@@ -43,8 +43,8 @@
       "c1": "#9db4cc",
       "c2": "#eef5ff",
       "icon": "book",
-      "current": false,
-      "passed": false
+      "current": true,
+      "passed": true
     },
     {
       "min": 8,
@@ -133,7 +133,17 @@
       "xp": "自动",
       "mode": "auto",
       "state": "done",
-      "state_text": "今日已自动发放 1 项"
+      "state_text": "今日已自动发放 2 项"
+    },
+    {
+      "id": "nexttodo_growth",
+      "icon": "🏷️",
+      "title": "NextTodo「growth」标签任务完成",
+      "desc": "NextTodo 里带 growth 标签的待办，当天完成自动 +60（每任务每天一次；服务端读取 NextTodo 完成记录）",
+      "xp": 60,
+      "mode": "auto",
+      "state": "open",
+      "state_text": "NextTodo 带 growth 标签的任务完成即自动发放"
     },
     {
       "id": "review_pass",
@@ -200,7 +210,7 @@
         "id": "01a25b61-914b-73a0-8d2f-37e38e108ab2",
         "title": "【+1%】英语积累背诵"
       },
-      "nexttodo_done_today": true
+      "nexttodo_done_today": false
     },
     {
       "id": "u20261217212827729",
@@ -208,8 +218,8 @@
       "xp": 30,
       "repeat": "once",
       "icon": "📘",
-      "state": "pending",
-      "state_text": "完成后点「申请复核」",
+      "state": "done",
+      "state_text": "已确认 ✓",
       "nexttodo": {
         "number": 15,
         "id": "01a25baf-e671-7482-af04-8043b79fb6b3",
@@ -238,17 +248,136 @@
       "xp": 30,
       "repeat": "once",
       "icon": "📘",
-      "state": "pending",
-      "state_text": "完成后点「申请复核」",
+      "state": "done",
+      "state_text": "已确认 ✓",
       "nexttodo": {
         "number": 24,
         "id": "01a26d14-90c7-70b7-8db8-9f21e0f74d3f",
         "title": "做课程资料里的圆锥曲线联立题"
       },
       "nexttodo_done_today": false
+    },
+    {
+      "id": "u20261217221821353",
+      "title": "完成SAP（Stable Anchor Plan）SOP流程",
+      "xp": 20,
+      "repeat": "daily",
+      "icon": "📘",
+      "state": "done",
+      "state_text": "今日已确认 ✓",
+      "nexttodo": {
+        "number": 7,
+        "id": "01a25b36-c1b6-7077-8cb0-ec0e66bf1d62",
+        "title": "完成SAP（Stable Anchor Plan）SOP流程"
+      },
+      "nexttodo_done_today": false
     }
   ],
   "ledger": [
+    {
+      "ts": "2026-12-19T00:00:12+08:00",
+      "date": "2026-12-19",
+      "action": "daily_auto",
+      "title": "每日自动发放：完成SAP（Stable Anchor Plan）SOP流程",
+      "xp": 20,
+      "note": "每日自动发放，已进复核清单，待教练核对材料"
+    },
+    {
+      "ts": "2026-12-19T00:00:11+08:00",
+      "date": "2026-12-19",
+      "action": "daily_auto",
+      "title": "每日自动发放：背英语优秀表达并且在TODO打卡",
+      "xp": 40,
+      "note": "每日自动发放，已进复核清单，待教练核对材料"
+    },
+    {
+      "ts": "2026-12-18T23:51:17+08:00",
+      "date": "2026-12-18",
+      "action": "review_pass",
+      "title": "闭卷通过：Fe2O3 与含 CO/H2 原料气制 Fe3O4（部分还原）",
+      "xp": 40,
+      "note": "二氧化碳的作用是调节气氛，防止Fe2O3被过度还原成FeO等纯二价铁物质"
+    },
+    {
+      "ts": "2026-12-18T23:49:21+08:00",
+      "date": "2026-12-18",
+      "action": "review_pass",
+      "title": "闭卷通过：CO2 与 H2 制甲醇：平行反应压强差与 Kp",
+      "xp": 40,
+      "note": "没问题的，主要是一定要知道压强差来源，题目给了你压强变化，在同温下代表物质的量的变化，此外初始量也要记得"
+    },
+    {
+      "ts": "2026-12-18T23:47:59+08:00",
+      "date": "2026-12-18",
+      "action": "review_pass",
+      "title": "闭卷通过：CrO4^2-（黄）与 Cr2O7^2-（橙）的酸碱转化",
+      "xp": 40,
+      "note": ""
+    },
+    {
+      "ts": "2026-12-18T00:00:04+08:00",
+      "date": "2026-12-18",
+      "action": "daily_auto",
+      "title": "每日自动发放：完成SAP（Stable Anchor Plan）SOP流程",
+      "xp": 20,
+      "note": "每日自动发放，已进复核清单，待教练核对材料"
+    },
+    {
+      "ts": "2026-12-18T00:00:04+08:00",
+      "date": "2026-12-18",
+      "action": "daily_auto",
+      "title": "每日自动发放：背英语优秀表达并且在TODO打卡",
+      "xp": 40,
+      "note": "每日自动发放，已进复核清单，待教练核对材料"
+    },
+    {
+      "ts": "2026-12-17T22:18:26+08:00",
+      "date": "2026-12-17",
+      "action": "daily_auto",
+      "title": "每日自动发放：完成SAP（Stable Anchor Plan）SOP流程",
+      "xp": 20,
+      "note": "每日自动发放，已进复核清单，待教练核对材料"
+    },
+    {
+      "ts": "2026-12-17T22:17:15+08:00",
+      "date": "2026-12-17",
+      "action": "nexttodo_growth",
+      "title": "NextTodo 完成：做课程资料里的圆锥曲线联立题（growth 标签）",
+      "xp": 60,
+      "note": "凭复核通过材料补发 growth 标签成长值"
+    },
+    {
+      "ts": "2026-12-17T22:17:15+08:00",
+      "date": "2026-12-17",
+      "action": "custom_task_done",
+      "title": "自定义任务：做课程资料里的圆锥曲线联立题",
+      "xp": 30,
+      "note": "这是每日练习，我今天已经完成了"
+    },
+    {
+      "ts": "2026-12-17T22:14:35+08:00",
+      "date": "2026-12-17",
+      "action": "nexttodo_growth",
+      "title": "NextTodo 完成：生物遗传内容复习和遗传题处理（growth 标签）",
+      "xp": 60,
+      "note": "凭复核通过材料补发 growth 标签成长值"
+    },
+    {
+      "ts": "2026-12-17T22:14:35+08:00",
+      "date": "2026-12-17",
+      "action": "custom_task_done",
+      "title": "自定义任务：生物遗传内容复习和遗传题处理",
+      "xp": 30,
+      "note": "学生反馈：已在 NextTodo 点击完成「生物遗传内容复习和遗传题处理」，待提供截图/抽查材料"
+    },
+    {
+      "ts": "2026-12-17T21:55:21+08:00",
+      "date": "2026-12-17",
+      "action": "nexttodo_growth",
+      "title": "NextTodo 完成：【+1%】英语积累背诵（growth 标签）",
+      "xp": 60,
+      "note": "凭学生 2026-12-17 21:20 截图确认今日已完成（本机 CLI 尚未同步）"
+    },
     {
       "ts": "2026-12-17T20:51:20+08:00",
       "date": "2026-12-17",
@@ -259,8 +388,107 @@
     }
   ],
   "reviews": {
-    "pending": [],
+    "pending": [
+      {
+        "id": "rv20261219000012148",
+        "date": "2026-12-19",
+        "type": "daily_auto",
+        "target": "u20261217221821353",
+        "title": "完成SAP（Stable Anchor Plan）SOP流程",
+        "xp": 20,
+        "status": "pending",
+        "requested_at": null,
+        "request_note": "",
+        "verdict_note": "",
+        "resolved_at": null,
+        "penalty_xp": 0
+      },
+      {
+        "id": "rv20261219000012147",
+        "date": "2026-12-19",
+        "type": "daily_auto",
+        "target": "u20261217204731481",
+        "title": "背英语优秀表达并且在TODO打卡",
+        "xp": 40,
+        "status": "pending",
+        "requested_at": null,
+        "request_note": "",
+        "verdict_note": "",
+        "resolved_at": null,
+        "penalty_xp": 0
+      },
+      {
+        "id": "rv20261218000004779",
+        "date": "2026-12-18",
+        "type": "daily_auto",
+        "target": "u20261217221821353",
+        "title": "完成SAP（Stable Anchor Plan）SOP流程",
+        "xp": 20,
+        "status": "requested",
+        "requested_at": "2026-12-18T23:52:22+08:00",
+        "request_note": "已经打卡了",
+        "verdict_note": "",
+        "resolved_at": null,
+        "penalty_xp": 0
+      },
+      {
+        "id": "rv20261218000004777",
+        "date": "2026-12-18",
+        "type": "daily_auto",
+        "target": "u20261217204731481",
+        "title": "背英语优秀表达并且在TODO打卡",
+        "xp": 40,
+        "status": "pending",
+        "requested_at": null,
+        "request_note": "",
+        "verdict_note": "",
+        "resolved_at": null,
+        "penalty_xp": 0
+      }
+    ],
     "recent": [
+      {
+        "id": "rv20261217221826304",
+        "date": "2026-12-17",
+        "type": "daily_auto",
+        "target": "u20261217221821353",
+        "title": "完成SAP（Stable Anchor Plan）SOP流程",
+        "xp": 20,
+        "status": "approved",
+        "requested_at": "2026-12-17T22:20:43+08:00",
+        "request_note": "已经打卡了，战绩可查",
+        "verdict_note": "NextTodo 完成记录截图核验：#7 今天（截止今天·按时）已完成",
+        "resolved_at": "2026-12-17T23:58:58+08:00",
+        "penalty_xp": 0
+      },
+      {
+        "id": "rv20261217221516836",
+        "date": "2026-12-17",
+        "type": "custom_claim",
+        "target": "u20261217212853949",
+        "title": "做课程资料里的圆锥曲线联立题",
+        "xp": 30,
+        "status": "approved",
+        "requested_at": "2026-12-17T22:15:16+08:00",
+        "request_note": "这是每日练习，我今天已经完成了",
+        "verdict_note": "NextTodo 截图核验：今天已完成「做课程资料里的圆锥曲线联立题」（标签含 growth，完成提示用时4天12小时）",
+        "resolved_at": "2026-12-17T22:17:15+08:00",
+        "penalty_xp": 0
+      },
+      {
+        "id": "rv20261217221258413",
+        "date": "2026-12-17",
+        "type": "custom_claim",
+        "target": "u20261217212827729",
+        "title": "生物遗传内容复习和遗传题处理",
+        "xp": 30,
+        "status": "approved",
+        "requested_at": "2026-12-17T22:12:58+08:00",
+        "request_note": "学生反馈：已在 NextTodo 点击完成「生物遗传内容复习和遗传题处理」，待提供截图/抽查材料",
+        "verdict_note": "NextTodo 截图核验：今天已完成「生物遗传内容复习和遗传题处理」（标签 Practice/Study/growth）",
+        "resolved_at": "2026-12-17T22:14:35+08:00",
+        "penalty_xp": 0
+      },
       {
         "id": "rv20261217205120488",
         "date": "2026-12-17",
@@ -279,19 +507,44 @@
   },
   "nexttodo": {
     "ok": true,
-    "fetched_at": "2026-12-17T21:28:51+08:00",
-    "today": "2026-12-17",
+    "fetched_at": "2026-12-19T00:00:12+08:00",
+    "today": "2026-12-19",
     "error": "",
     "tasks": [
+      {
+        "number": 7,
+        "title": "完成SAP（Stable Anchor Plan）SOP流程",
+        "folder": "/居家学习/Long-term",
+        "status": "ready",
+        "tags": [
+          "SOP",
+          "Study"
+        ],
+        "due_date": "2026-12-13",
+        "is_daily": true,
+        "done_today": false,
+        "completions": {
+          "count": 4,
+          "last": "2026-12-12"
+        },
+        "linked": {
+          "task_id": "u20261217221821353",
+          "title": "完成SAP（Stable Anchor Plan）SOP流程",
+          "xp": 20,
+          "repeat": "daily"
+        }
+      },
       {
         "number": 14,
         "title": "【+1%】英语积累背诵",
         "folder": "/居家学习/Long-term",
         "status": "ready",
-        "tags": [],
+        "tags": [
+          "growth"
+        ],
         "due_date": "2026-12-13",
         "is_daily": true,
-        "done_today": true,
+        "done_today": false,
         "completions": {
           "count": 1,
           "last": "2026-12-10"
@@ -310,7 +563,8 @@
         "status": "ready",
         "tags": [
           "Practice",
-          "Study"
+          "Study",
+          "growth"
         ],
         "due_date": "2026-12-10",
         "is_daily": false,
@@ -332,7 +586,8 @@
           "Course",
           "Practice",
           "Study",
-          "SOP"
+          "SOP",
+          "growth"
         ],
         "due_date": "2026-12-20",
         "is_daily": false,
@@ -354,7 +609,8 @@
           "Course",
           "Practice",
           "SOP",
-          "Study"
+          "Study",
+          "growth"
         ],
         "due_date": "2026-12-18",
         "is_daily": false,
@@ -366,24 +622,6 @@
           "xp": 100,
           "repeat": "once"
         }
-      },
-      {
-        "number": 7,
-        "title": "完成SAP（Stable Anchor Plan）SOP流程",
-        "folder": "/居家学习/Long-term",
-        "status": "ready",
-        "tags": [
-          "SOP",
-          "Study"
-        ],
-        "due_date": "2026-12-13",
-        "is_daily": true,
-        "done_today": false,
-        "completions": {
-          "count": 4,
-          "last": "2026-12-12"
-        },
-        "linked": null
       },
       {
         "number": 8,

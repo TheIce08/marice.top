@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>成长段位 · 4.0 联动版</title>
+<title>MSAPS 5 · 成长段位</title>
 <meta name="theme-color" content="#070a14">
 <link rel="icon" href="./reward-icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./growth.css">
+  <link rel="stylesheet" href="site-ui.css">
 </head>
 <body>
 <canvas id="fxCanvas" aria-hidden="true"></canvas>
@@ -18,12 +19,13 @@
 </div>
 
 <nav class="topnav">
-  <a href="../02_knowledge_cards/knowledge_cards_dynamic.html">知识卡 · 动态版</a>
-  <a href="../02_knowledge_cards/knowledge_cards_a4_print.html">知识卡 · A4 打印版</a>
-  <a href="mistakes_index.html">错题索引</a>
-  <a href="review_dashboard.html">复习看板</a>
-  <a class="here" href="#">成长段位</a>
-</nav>
+    <a href="../02_knowledge_cards/knowledge_cards_dynamic.html">知识卡 · 动态版</a>
+    <a href="../02_knowledge_cards/knowledge_cards_a4_print.html">知识卡 · A4 打印版</a>
+    <a href="mistakes_index.html">错题索引</a>
+    <a href="review_dashboard.html">复习看板</a>
+    <a href="weak_points.html">薄弱点</a>
+    <a class="here" href="#">成长段位</a>
+  </nav>
 
 <header class="topbar">
   <a class="brand" href="#">
@@ -102,7 +104,7 @@
     自动发放：<b>看板「闭卷通过」+40</b>（需真到期，每卡每天一次）｜<b>看板「卡住了」+5</b>（诚实标记，每卡每天一次）｜「仅听讲」<b>0</b>（听懂≠掌握）。<br>
     由 agent 登记：<b>新错题归档 +60</b>（校验 questions.json 当日新题）｜<b>一镜到底录课 +80</b>（校验视频文件存在）｜<b>周复盘 +100</b>（每周一次）。<br>
     复核：下方「复核清单」列出每日自动发放与你的复核申请；点<b>「申请复核」</b>并写明材料，下次对话教练会核查材料，不通过则倒扣成长值。<br>
-    联动：NextTodo 里带 <b>Study</b> 标签的待办可一键联动为成长任务；绑定后，如果 NextTodo 显示今日已完成，每日自动发放会直接通过复核。</p>
+    联动：NextTodo 里带 <b>Study</b> 标签的待办可一键联动为成长任务；带 <b>growth</b> 标签的待办当天完成自动 <b>+60</b>（每任务每天一次）。绑定后，如果 NextTodo 显示今日已完成，每日自动发放会直接通过复核。</p>
 
     <h3 style="font-size:13px;margin:4px 0 8px;color:#cfd6ee">内置 SOP 任务</h3>
     <div class="task-list one-col" id="builtinList"></div>
@@ -200,5 +202,6 @@
 </div>
 
 <script src="./growth.js"></script>
+<script src="site-ui.js"></script>
 </body>
 </html>
