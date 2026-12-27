@@ -76,11 +76,11 @@ window.SITE_CONFIG = {
    */
   sites: [
     {
-      title: "成长段位",
-      desc: "成长值 · 段位 · 升级",
-      href: "./reward/",
-      img: "./reward/icon.svg",
-      alt: "RW",
+      title: "MSAPS",
+      desc: "学习闭环 · 交互演示",
+      href: "./msaps/",
+      img: "./msaps/icon.svg",
+      alt: "MS",
     },
     {
       title: "博客",
